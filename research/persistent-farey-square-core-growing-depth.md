@@ -1,0 +1,20 @@
+# Growing-depth rarity for an arbitrary fixed ordinary core
+
+16 December 2026. A short adaptation of the one-parameter sieve method of [Dahan, §4.3 and Table 1](https://arxiv.org/html/2608.24035v2) to the distinct parameter restriction here. No originality claim. This is only an **upper bound on the number of inputs missed**, not pointwise forcing. It is independent of the finite five-billion scan.
+
+**Claim.** Fix a positive squarefree integer m. There are constants a_m,c_m>0 such that, for all sufficiently large X, all but O_m(X exp(−c_m √log X)) primes p≤X, p≡1 mod4, possess an ordinary certificate with that exact squarefree core and D≤exp(a_m √log X). The same upper bound holds after any further congruence restriction. For m=1 these are square levels K=D².
+
+**Witness.** If a prime q≡−1 mod4mD divides 4mD²p+1, it is a sufficient ordinary divisor witness, with composite partners permitted, by the level diagnostic. For a bound J on D, take a sifting prime q>J³. The residues p≡−(4mD²)⁻¹ mod q for all D≤J with 4mD|q+1 are distinct: for distinct D their collision would force q|D₁²−D₂², impossible once q>J³. For large J these primes also cannot divide m. Thus the exact number of classes excluded for a failed input is
+  ρ(q)=#{1≤D≤J : q≡−1 mod4mD}.
+For q in the sifted range we have ρ(q)≤τ(q+1)≤q^(1/2) once q is large; for bounded small errors one may discard finitely many more primes. In particular g(q)=ρ(q)/q≤1/2. Omit any q with ρ(q)=0.
+
+**Prime-average estimates at growing J.** Let L=log X, J=floor(exp(a√L)), y=exp(4a√L) and q run only over J³<q≤y. Define B(J)=sum_{D≤J}1/φ(4mD). Uniformly for t≥J³, the Bombieri–Vinogradov theorem for θ applied to the distinct moduli 4mD≤4mJ gives
+  sum_{q≤t} ρ(q)log q = t B(J) + O_m(t/(log t)²).
+Here the left sum uses the displayed formula for ρ(q) even below the sifting cutoff; the residue distinctness is needed only above the cutoff. The bound on moduli follows from 4mJ ≪_m t^(1/3) and the standard t^(1/2)/(log t)^C range (compare [Dahan, Lemma 4.21](https://arxiv.org/html/2608.24035v2)). By partial summation at the two endpoints,
+  sum_{J³<q≤y} ρ(q)/q = B(J) log(log y/log J³) + O_m(1),
+  sum_{J³<q≤y} ρ(q)log q/q = B(J) log(y/J³) + O_m(1).
+The errors follow by integrating t(log t)^(−2) against the derivatives of 1/(t log t) and 1/t, respectively. These are weighted estimates over actual allowed prime classes, not an independence assumption. We have c'_m log J≤B(J)≤C'_m (1+log J): the lower bound is immediate from φ(4mD)≤4mD, and the upper bound from φ(4mD)≥φ(4m)φ(D) and the convergent divisor expansion sum_{d≥1} μ²(d)/(d φ(d)) for the mean of D/φ(D).
+
+**Truncation and conclusion.** Use the exact-integer Selberg weight argument in the fixed-core note, with support r≤R=X^(1/20) and precisely these sifting primes. It is valid for a growing set: the crude weight bound is still |λ_d|≤d and the number of residue classes for a squarefree modulus v satisfies ρ(v)≤v^(1/2). Hence the total counting error is at most O(R⁵)=O(X^(1/4)) with an absolute bound from CRT. For its main-term denominator H, use the independent finite product measure with weights h(q)=g(q)/(1−g(q)); the expected log of its product r is the second sum displayed above. Since log(y/J³)=(a+o(1))√L, the expectation is at most (C'_m a²+o(1))L. Choose the positive constant a=a_m so small that this is <(log R)/2 for all sufficiently large X. Markov then gives H≥(1/2)∏_{J³<q≤y}(1−g(q))⁻¹. The first displayed sum has lower bound (a/(4m)log(4/3)+o(1))√L, so H≥exp(c_m√L) for some c_m>0. The main term X/H proves the claim, and the power-saving error is smaller. The lower sieve was not used. Treat p as an integer in this count, so no unproved distribution assertion for the input primes is needed.
+
+The technique parallels the one-parameter part of Dahan's bound, with the distinct forbidden residues −(4mD²)⁻¹ rather than −u. A smaller exceptional density never shows that every input has a witness, as the eight verified direct counterexamples to square-only search in p≡1 mod840 illustrate.

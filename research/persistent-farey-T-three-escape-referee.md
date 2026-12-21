@@ -1,0 +1,23 @@
+# Independent audit: exceptional-row exponential escape condition
+
+16 December 2026. Audited the assigned gate and resultant steps of **pointwise-T-four-escape.md**, and checked its use of the primary two-logarithm theorem. **No material gap found, conditional on the cited mixed-endpoint and away-prime lemmas.** Restriction on an escape route only, not an all-row exclusion and not an ESA result.
+
+## Primes of \(M_X\)
+
+For \(q\mid M_X\), \(d=2l-e>0,\ \delta=\min(l,d)\), and \(r=3d-\epsilon>\epsilon\) is the normalized positive Gauss degree of \(\alpha\). The ordinary degree reduction gives \(v(R_+)\ge l,\ v(S_+)\ge2l\); \(E\) is a unit as \(4C=E^2-ER_++S_+\). Hence \(v(S_-)=e\) and \(v(R_-)\ge\min(l,e)\), so the positive-degree coefficients of the unit normalized \(\beta\) are divisible by \(q^\delta\). Endpoint \(F(1)\) and \(r\ge\delta\) give \(\beta\equiv-1/16\); \(F'=\gamma\alpha-P\) is coefficientwise integral since \(\nu(\gamma)+\nu(\alpha)=\epsilon\). It follows that \(\gamma\alpha\equiv15(T^4-1)\bmod q^\delta\).
+
+When \(\delta>\epsilon\), after division by \(q^\epsilon\), the leading coefficient of \(\Gamma=\gamma\lambda/q^\epsilon\) is the unit \(c=15/q^\epsilon\); \(\Gamma(1)=0\) in the reduced residue ring. Divide by the monic \(T-1\) before substituting the other root \(s\). Monic cancellation is valid even over that ring with zero divisors. The quotient equation gives \((s+1)(s^2+1)=0\); these two factors cannot both vanish modulo odd q. Thus either \(s=-1\), producing \(\tau\equiv-30\), or \(s^2=-1\), producing \(\tau\equiv30(s-1)\) modulo \(q^\delta\), using the \(q^\epsilon\) in 30 to handle the precision loss. In the second case \((\tau+30)^2+900=900(s^2+1)\) to adequate precision. When \(\delta=\epsilon=1\), the integral expression for \(\Gamma\) makes \(\tau\) a multiple of 5. Finally \(2\delta\ge d\) produces the outer-square divisibility in the primary proof. The bound \(31\cdot1861<2^{16}\) is correct.
+
+## Away-prime resultants
+
+Since \(B_2(1)\) is integral at \(q\nmid6L\) and \(\beta(1)=\mu B_2(1)\) has valuation \(-h\), \(g(1)/\mu\) has valuation at least h. Thus replacing \(\alpha(1)/\mu\) by \(-B_2(1)\) is valid regardless of whether \(B_2(1)\) is a unit. The four away subclasses give, respectively, \(\tau^4\equiv960\bmod q^h\), \(v(\tau)\ge h\), \(\tau^2\equiv60(1-\theta)^2\bmod q^m\) and \(\tau^4\equiv-900(1-\theta)^4\bmod q^m\). I checked the three polynomial cases symbolically over the indicated quotient relations. The last two have \(h=2m\), so square the resultant factors. Notice that \(q\nmid D_*=M_Y^3\) is needed here only for the **away** primes \(q\nmid6L\), not the primes on L, which instead contribute to \(b_*\). The three resultant degrees, homogenized heights and resulting exponent 54 check.
+
+The resultant nonvanishing statement is correct for positive rational \(\tau\). For each complex root of \(15\theta^4+1\), \(1-\theta\) has real part greater than the absolute nonzero imaginary part, so its square is not real and its fourth power cannot be negative real. Also 960 is not a rational fourth power.
+
+## Primary explicit log bound
+
+[Bugeaud, *Compositio Mathematica* 132 (2002), Theorem 3, pp. 140–141](https://doi.org/10.1023/A:1015825809661) indeed gives \(c_3(4)=67\) and \(b'=t/H+1/\log3\) for the specified heights. The two rational bases are units, their squares satisfy the required mod-3 conditions with \(g=2\), the first base 2 is not \(\pm1\), and the difference is nonzero since \(X/A_*>0\). No multiplicative independence is required here. The effective cutoff implies \(t\le1000n\) easily by taking binary logarithms of its explicit integer expression. The final scalar monotonicity and the strict margin \(134\cdot23^2/50000<2\) check. The claimed theorem leaves open unbounded \(M_Y\) or \(\beta(1)\) tending to zero.
+
+Run the companion Python script with SymPy installed to replay the independent polynomial and constant checks. It does not re-prove the cited mixed or away lemmas.
+
+Supplementary dependency checks: independently expanded the away constant-term polynomial (4V), both integral-E divided-difference factorizations modulo the indicated relations, and the mixed real (F_1) boundary at (y=z-2); all agree. I checked the valuation logic of the away exceptional subclasses in the main proof: in the (A=m) branch (E^2=-b^2) implies both (T_i) have at least order m, and their defining quadratic terms differ by (4ab) of exact order m; in the (A=0) branch the complementary expression differs by (4C(E/a+1)) of exact order m. Endpoint g integrality forces exact equal orders, as claimed. These checks are additional dependency review, not certification of every statement in the two earlier notes.

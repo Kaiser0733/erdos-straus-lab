@@ -1,0 +1,14 @@
+# Translation of Ghermoul's four polynomial families
+
+**16 December 2026. Literature cross-check, not a new coverage theorem.** See [B. Ghermoul, *Exact Polynomial Families Solving the Erdos–Straus Equation*, arXiv:2508.07383v1](https://arxiv.org/pdf/2508.07383v1), especially equations (18)–(21), Conjecture 2, and the stated finite computation. Let \(n=4Q+1>1\), and require \(x,y,z\) to be positive integers.
+
+* \(4p_1+1=(4x-1)(4yz-1)\). This represents exactly those \(n\equiv1\bmod4\) with a prime factor \(3\bmod4\). In the reverse direction take such a prime \(d=4x-1\); then \(n/d=4t-1\) for positive \(t=yz\), and take \(z=1\).
+* \(4p_2+1=(4x-1)(4yz-1)-4xz\). Set \(A=4x-1\), \(B=4y-1\), \(C=z\). The value is exactly \(ABC-A-C\), with \(A,B\equiv3\bmod4\), \(C\ge1\). This is the mixed short negative-continued-fraction row of `short-hj.md`, not the two ordinary rows. \(C=1\) is allowed (a degenerate short HJ case) and is included by the mixed polynomial. For prime inputs the same row is the known Type I \(a=1\) family of Elsholtz–Tao, Remark 2.5.
+* \(4p_3+1=(8y-3)(4x-3)\). This represents exactly those \(n\equiv1\bmod4\) with a divisor \(d\equiv5\bmod8\), equivalently a prime factor \(5\bmod8\) **if no prime factor is \(3\bmod4\)**. The complementary factor \(n/d\equiv1\bmod4\) is allowed to be 1. A product of primes \(1\bmod8\) has no divisor \(5\bmod8\).
+* \(4p_4+1=(2x-1)^2\), so this is the odd-square row.
+
+Consequently Conjecture 2 in that preprint (all four cover every \(Q\ge1\)) is equivalent to the statement that its **mixed polynomial represents every nonsquare integer all of whose prime factors are \(1\bmod8\)**. That is stronger than its prime-only statement. It is different from the question whether the *union* of the three short HJ variants covers every nonsquare.
+
+For example, \(2929=29\cdot101\) is a mixed-polynomial miss, but both primes are \(5\bmod8\) and \(x=26,y=4\) gives \((8y-3)(4x-3)=2929\). Thus it is not a counterexample to Ghermoul's conjecture. The other mixed misses \(9529,13465,60385,1126945\) from our 12.6-billion interval which have no prime factor \(3\bmod4\) all have a \(5\bmod8\) prime factor as well. More generally our complete list of 29 nonsquare mixed misses bridges to the four-polynomial comparison, not to a new record. An independent modest direct check on \(Q\equiv0\bmod6\), \(Q\le10^7\), found 2,117 values not in the mixed row and no values left after the product/square rows. Existing primary-source comparisons remain in the main short-HJ note.
+
+A particularly elementary exact mixed-row test for a fixed \(Q\) is to examine \(y,z\ge1\) with \(2yz\le Q+1\). Indeed \(p_2=x((4y-1)z-1)-yz\ge (3y-1)z-1\ge2yz-1\). For such a pair the only possible \(x\) is \((Q+yz)/((4y-1)z-1)\); require a positive integer. This furnishes a simple independent small-input comparison but is not an efficient large interval scan.

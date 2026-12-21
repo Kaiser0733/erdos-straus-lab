@@ -1,0 +1,52 @@
+> Working research. Individual sections may be unrefereed, conditional, or superseded; see ../../PROGRESS.md for the verified results and gaps. No priority claim.
+
+# A pointwise adaptive exponent family at one Type-I shift (candidate; no priority claim)
+
+For a positive integer B with B mod 23 not 0,1,−1, and every positive exponent u divisible by 15, put N=24 B^u+1. **Each N has a solution at the single shift 23, mixed D=1**. There is no finite menu of rational functions of N covering even this family; no conclusion asserted yet about using bounded roots. Prime witnesses exist even in N≡1 mod840, but this does not prove that infinitely many values are prime.
+
+Write r=v_11(u), y=B^(u/(15·11^r)). Then y mod23 is among 2,...,21: its multiplicative order still contains 11. The power removal, not just reducing the exponent modulo an order, is key. Factor
+A=y+1, C=(y^5+1)/A, F=(y^3+1)/A, G=(y^15+1)/(ACF).
+These are the positive integral cyclotomic factors Φ2, Φ10, Φ6, Φ30 at y. Thus ACFG=y^15+1 divides B^u+1 by odd quotient 11^r. Put K=(N+23)/4=6(B^u+1). The entries for y mod23 = 2,3,...,21 in order
+ 3ACG, 3CG, 3C, 3F, AG, 2F, AC, C, 6F, 3AF,
+ 3FC, 3AFG, 3C, 2FG, A, 2F, 3G, 2A, 3A, 6A
+all give m|K with m≡17=−1/4 mod23 (check by direct substitution; none of the factors vanish at these residues). Indeed this list was chosen by inspecting the 16 subsets and the four divisors of 6, **not** an asymptotic estimate. Therefore a=K/m and b=(N+a)/23=(4m+1)a/23−1 are positive integers. The split
+ (K, Kb, Nmb)
+is exact: N+a=23b and K=ma. More generally the same table works with any positive y of the displayed residues for which y^15+1 divides (N+23)/24. The latter is a divisor criterion, not a test guaranteed for arbitrary primes.
+
+**Hard prime witnesses.** B=455=5·7·13, u=15 and 165, give primes of 42 and 440 digits respectively, both ≡1 mod840; at u=165 one must remove the factor 11 to use the table, since the unreduced 455^11 is ≡1 mod23. Both have y=455≡18 and m=3G=5522883335749376382243. BigInt direct identity checked in each case. Primality certificate: F0=455^u divides N−1, F0>sqrt(N); for q=5,7,13 respectively the witnesses are (2,2,2) for u=15 and (5,2,2) for u=165, i.e. w^(N−1)≡1 mod N and gcd(w^((N−1)/q)−1,N)=1. This is enough directly because every prime divisor must be 1 mod F0.
+
+**Why N alone is insufficient for a finite rational menu.** Fix B=455, and u=15 j! as j→∞. For every fixed M, N is eventually a unit square mod M: N≡1 at all prime powers supported on B, N≡25 on all others, 5|B. If a finite rational menu in N covered all these inputs, one triple works infinitely often. By rational polynomial division each denominator expression then has zero proper part: its polynomial part has bounded fractional denominator and the proper part tends to zero while the value is integral. The reciprocal identity holds as a rational identity. Let M clear all coefficient denominators; the integer-valued triple on that residue class is then positive and integral on a whole primitive square class for all large N, excluded by the polynomial-square obstruction of Elsholtz–Tao (https://arxiv.org/pdf/1107.1010 Prop. 1.6; see also atomic note). No assertion on finite menus restricted ONLY to prime values.
+
+This is a full-cover theorem on a thin family. It is neither a general solution nor a phase-transition argument. The examples above show the family includes hard prime inputs.
+
+## Strong adaptation obstruction at this single shift (candidate)
+
+The bounded-root loophole can be closed if the first denominator K=(N+23)/4 is prescribed. Fix B=455 and u=15 j!. Even allowing a finite collection of formulas in **bounded roots** t=B^(u/k) for arbitrary fixed positive integers k (one may pass to the lcm), there is NO such finite collection of rational functions giving triples containing K on every large j. This says our adaptive exponent stripping cannot simply be replaced by adjoining a few fixed radicals of B^u while keeping the first denominator K. It does not yet exclude other first denominators under that stronger model.
+
+Proof. Any such menu would give one rational pair Y(t),Z(t) working for infinitely many j, with N=P(t)=24 t^k+1, K=6(t^k+1). They are rational polynomials by proper-part division as above. Put d=23Y−NK and e=23Z−NK. These are positive integral at the chosen inputs, and de=(NK)^2 identically by the two-term equation. P is irreducible over Q by reversing to T^k+24 and using Eisenstein at 3; it is coprime to T^k+1. Thus
+ d(T)=λ P(T)^i R(T), e(T)=μ P(T)^(2−i) S(T),
+where i=0,1,2, λ,μ>0 rational, λμ=36, R,S monic integral, RS=(T^k+1)^2. At ℓ=5,7,13, t→0 ℓ-adically and P(0)=1, R(0)S(0)=1, so λ,μ are ℓ-integral. In particular neither has a factor 5. At every other prime t→1, so d(1),e(1) are integral there. Combining gives positive integers d(1),e(1) with product 300²; since R(1)S(1)=4, the 5-valuation of d(1) is 2i, even. Now 2,3 are quadratic residues mod23 and so is 5², whence d(1) is a quadratic residue. But t→1 at 23 yields d(1)≡−NK|_(t=1)=−300≡−1 mod23, a nonresidue. Contradiction.
+
+The weaker first claim (any triple but no bounded roots) uses the observation after Elsholtz–Tao Prop.1.6 at pp.6–7: on clearing coefficient denominators, specialize a polynomial solution on a primitive square class at an arbitrarily large odd prime square in that class. Exactly one or two entries have zero constant term, the others are coprime to the prime, contradicting the proposition. Primes in the chosen primitive root progression here may be obtained by Dirichlet.
+
+## Transfer family; no bounded-root menu at ANY denominator on the extension (candidate)
+
+The pointwise theorem transfers more widely. Let 15|u and let H≥2 be 2,...,21 mod23. Every positive B with H^u+1 dividing B^u+1 gives a split for N=24 B^u+1, by using the original table for H to find m|6(H^u+1)|K. This includes B=H (hence the two hard prime examples), yet also H=2 and B=2^u(2^u−1), because B≡2 mod 2^u+1. No primality assertion for this latter subfamily.
+
+For this latter subfamily, **no finite menu of rational functions in B^(u/k) and N^(1/k) for arbitrary fixed k can cover all N, even with no first denominator prescribed.** This strengthens the obstruction on the extension, NOT on B=455 by itself. It also applies to rational functions of fixed positive integral roots of N and N−1 up to the scaling (N−1)/24. Take u=15 j!, k the lcm of all the fixed indices, T=B^(u/k) integral for large j. First, T tends to 0 at every finite prime: 2|B, and for odd primes ℓ, 2^u≡1 modℓ eventually. Thus N≡1 mod840 for large j.
+
+To include N^(1/k) as well, note N is not a perfect power here. Indeed v₂(N−1)=u²+3. If N=z^d for an odd prime d, z−1 must be divisible by 2^(u²+3), impossible since N<25·2^(2u²) and d≥3. If N=z², one of z±1 must be divisible by 2^(u²+2). But z/2^(u²+2) tends to sqrt(24)/4 in (1,2), as (1−2^(−u))^u→1, so neither z±1 can be such a multiple. Hence W^k−N is irreducible over Q: any proper monic integral factor of degree d has constant coefficient of absolute value N^(d/k) integral, forcing a perfect power.
+
+If one rational triple works infinitely often, first reduce W=N^(1/k) by W^k−(24T^k+1) over Q(T); it is irreducible by the same argument over Q(T) with complex constants (24T^k+1 has simple roots), or Eisenstein at any simple polynomial factor. Finitely many exceptional specializations can be discarded. At all others the W-basis is still independent by the integer argument. Integrality of the outputs implies that the nonconstant W-coefficients are zero at infinitely many T, hence identically. Each denominator is now rational in T alone, thus a polynomial as before. Call these X_i(T). Each X_i(0) is integral by T→0 at every finite prime. Moreover all three are positive at T=0: for real T large they are positive, and on any ray where all are positive the reciprocal identity forces X_i(T)≥(24T^k+1)/4≥1/4, ruling out a largest nonnegative zero. But this gives 4=Σ 1/X_i(0)≤3. Contradiction.
+
+This highlights the difference between a truly adaptive first-denominator strategy and formulas in a few fixed radical variables. It is not an impossibility result for all classes of formulas, and especially not for adaptive algorithms.
+
+## Constant fields: actual roots of N−1 as well (candidate)
+
+For the transfer subfamily H=2,B=2^u(2^u−1), u=15 j! the last noncoverage proof extends to functions of fixed roots of both N and **N−1**, even with arbitrary fixed real or complex coefficients. This assertion is about the transfer subfamily; it does not change the earlier B=455 statement.
+
+Here are the extra steps. First reduce coefficients to algebraic numbers. For a rational function U/V take a basis over the algebraic numbers of the span of its finitely many coefficients. Write U,V in basis components U_i,V_i. At any algebraic inputs with integer output m one has U_i=m V_i for all i. At least one V_i is nonzero, so along an infinite subsequence one fixed i works (do successively for the three fractions). Let F be one finite Galois extension of Q containing these algebraic coefficients, 24^(1/k), and all k-th roots of unity. Now expressions are rational in T=B^(u/k), W=N^(1/k) over F, since (N−1)^(1/k)=24^(1/k)T.
+
+Claim W^k−N remains irreducible over F for all sufficiently large j. Otherwise a proper monic factor of some fixed degree d would have constant coefficient a k-th root of unity times ±W^d, hence W^d∈F, for infinitely many j. By Bézout, N^(1/m)∈F, m=k/gcd(k,d)>1. Each Galois automorphism acts on this positive radical by a factor in the finite set of m-th roots of unity. On an infinite subsequence all these factors are the same for every j, so the ratios of the radicals are fixed by the Galois group, i.e. rational. This is impossible: for any one of those N choose a prime with exponent not divisible by m (N not a perfect power), and note that all sufficiently late N are 1 modulo this prime. Their ratios are not rational m-th powers.
+
+The formal irreducibility step over F(T) is unchanged by the simple-root argument. Reduction in the W-basis therefore leaves rational functions in T over F. These actually lie in Q(T): each automorphism fixes their integer outputs at infinitely many integral T, hence the functions identically. The positivity and T→0 obstruction now apply exactly as before. In particular adjoining the fixed algebraic constants from unscaled roots of N−1 is harmless **in this transfer theorem**.
