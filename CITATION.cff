@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Erdős–Straus Lab: a computer-assisted proof for n = 1 + 2^a·3^b"
+type: software
+authors:
+  - name: "kaiser"
+    alias: "Kaiser0733"
+repository-code: "https://github.com/Kaiser0733/erdos-straus-lab"
+url: "https://github.com/Kaiser0733/erdos-straus-lab"
+abstract: >-
+  Computer-assisted proof of the Erdős–Straus conjecture for the family
+  n = 1 + 2^a·3^b (all nonnegative a, b), with pairwise distinct
+  denominators for n > 2, via a finite 44,763-class certificate.
+  Independently audited; the full conjecture remains open.
+keywords:
+  - erdos-straus
+  - egyptian fractions
+  - number theory
+  - computer-assisted proof
+license: "ApacheNC-1.0"
+date-released: "2026-12-22"
